@@ -1,0 +1,42 @@
+{
+  "sap-rpt-1.6": {
+    "max_context_rows": 2048,
+    "max_query_rows": 512,
+    "max_target_columns": 10,
+    "max_columns": 250,
+    "max_target_classes": 256,
+    "tasks": ["classification", "regression"]
+  },
+  "sap-rpt-1.6-large": {
+    "max_context_rows": 65536,
+    "max_query_rows": 512,
+    "max_target_columns": 10,
+    "max_columns": 256,
+    "max_target_classes": 5000,
+    "tasks": ["classification", "regression"]
+  },
+  "sap-tabpfn-3.5-plus": {
+    "max_training_rows": 1000000,
+    "table_size": 200000000,
+    "max_target_columns": 1,
+    "max_columns": 2000,
+    "max_target_classes": 160,
+    "tasks": ["classification", "regression"]
+  },
+  "pal-hgbt": {
+    "max_training_rows": 2000000,
+    "max_input_columns": 1000,
+    "max_target_columns": 1,
+    "max_target_classes": 1000,
+    "column_name_length": 127,
+    "tasks": ["classification", "regression"]
+  },
+  "apl-xgb": {
+    "max_training_rows": 2000000,
+    "max_input_columns": 1000,
+    "max_target_columns": 1,
+    "max_target_classes": 1000,
+    "column_name_length": 127,
+    "tasks": ["classification", "regression"]
+  }
+}
