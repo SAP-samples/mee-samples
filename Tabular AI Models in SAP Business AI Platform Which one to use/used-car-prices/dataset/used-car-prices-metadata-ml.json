@@ -1,0 +1,34 @@
+{
+  "version": "2",
+  "date": "2026-11-04",
+  "file": "autos-indexed-half.csv",
+  "introduction": "Regression task: predict the asking price (price, in EUR) of a used car from its vehicle attributes, using the full raw indexed dataset (autos-indexed.csv, 371,824 rows). Compared with version 1, this version works from the uncleaned source and keeps additional informative attributes that version 1 discarded, most importantly notRepairedDamage. The target is continuous and right-skewed; a practical filter of 1-150,000 EUR removes zero/sentinel prices before training.",
+  "task-type": "regression",
+  "modeling-notes": "price is a continuous, right-skewed target (EUR) and the raw file is uncleaned. Before training: (1) filter price to 1-150,000 EUR to drop the 10,785 zero-price rows and the int32-max sentinel; (2) treat implausible yearOfRegistration (outside ~1900-2016) and powerPS (0 or extreme) as missing/outliers; (3) handle empty strings as missing for the categorical features (model, vehicleType, fuelType, gearbox, notRepairedDamage) and monthOfRegistration==0 as missing. Consider training on log(price) and exponentiating predictions to tame the heavy right tail; evaluate with both RMSE and MAE. notRepairedDamage is a strong price signal and is included as a feature. 'name' is free text (spaces as underscores): it is listed as a feature because it carries real information (trim, engine size, and the model/brand even when model is empty), but models should parse/encode it rather than consume it raw, or drop it if only tabular features are wanted. postalCode is high-cardinality; its leading digit gives a useful coarse region feature.",
+  "index-columns": ["id"],
+  "target-column": "price",
+  "feature-columns": [
+    "vehicleType",
+    "yearOfRegistration",
+    "gearbox",
+    "powerPS",
+    "model",
+    "kilometer",
+    "monthOfRegistration",
+    "fuelType",
+    "brand",
+    "notRepairedDamage",
+    "postalCode"
+  ],
+  "excluded-columns": {
+    "id": "index column, not a feature",
+    "price": "target column",
+    "dateCrawled": "crawl timestamp; no predictive value",
+    "seller": "effectively constant (371,821 privat vs 3 gewerblich)",
+    "offerType": "effectively constant (371,812 Angebot vs 12 Gesuch)",
+    "abtest": "marketplace A/B flag unrelated to the car; mean price near-identical across buckets",
+    "dateCreated": "listing/crawl date; clusters in the crawl window, negligible signal",
+    "nrOfPictures": "constant 0 for every row (broken field); no information",
+    "lastSeen": "crawl timestamp; no predictive value and a leakage risk"
+  }
+}

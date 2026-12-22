@@ -1,0 +1,31 @@
+{
+  "version": "2",
+  "date": "2026-11-04",
+  "introduction": "Binary classification task predicting whether a client of a Portuguese bank will subscribe to a term deposit (y = 'yes') from the direct-marketing campaign dataset (41,188 contacts, May 2008 to November 2010). The target is imbalanced (~11.27% positive rate), so evaluation should rely on imbalance-aware metrics (ROC-AUC, PR-AUC, F1) rather than accuracy. Predictor groups are the client profile (age, job, marital, education, default, housing, loan), the last-contact details of the current campaign (contact, month, day_of_week, duration), prior-campaign history (campaign, pdays, previous, poutcome), and five social/economic context indicators (emp.var.rate, cons.price.idx, cons.conf.idx, euribor3m, nr.employed).",
+  "task-type": "classification",
+  "modeling-notes": "Classification task on a moderately imbalanced dataset: 4,640 of 41,188 samples are positive (y = 'yes'), a positive rate of ~11.27%. Prefer imbalance-aware metrics (F1, precision-recall AUC, ROC-AUC) over accuracy, and consider class weighting, oversampling (e.g. SMOTE) or undersampling. Key caveats: (1) 'duration' leaks the target — it is unknown before a call and duration=0 implies y='no' — so include it only for benchmarking and drop it for a realistic predictive model. (2) 'pdays' uses 999 as a sentinel for 'not previously contacted' (96.32% of rows); do not treat it as a raw numeric distance — bin it or derive a 'was_contacted_before' flag. (3) There are no NaN/blank cells, but 'unknown' is an explicit category level in job, marital, education, default (20.87%), housing and loan; decide whether to treat it as its own level or impute. (4) The five economic indicators are tied to the contact date and are highly collinear (notably euribor3m, emp.var.rate and nr.employed), which matters for linear/regularised models but not for tree ensembles.",
+  "index-columns": ["customer_id"],
+  "target-column": "y",
+  "feature-columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ]
+}

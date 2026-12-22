@@ -1,0 +1,303 @@
+{
+  "version": "1",
+  "date": "2026-11-03",
+  "file": "data.parquet",
+  "introduction": "FDA drug enforcement (recall) records sourced from openFDA. Each row is a single drug recall identified by a unique recall_number, describing the recalling firm, the affected product, the reason for the recall, and key lifecycle dates. The dataset has 4504 rows and 42 columns. Roughly 62% of rows lack the openFDA drug-label/NDC product enrichment (columns such as brand_name, generic_name, product_ndc, pharm_class_*, etc. are missing for 2798 rows), so those columns are sparsely populated. The target column 'classification' is the FDA recall severity class (Class I/II/III) and is imbalanced, with Class I (most serious) accounting for only ~13.85% of rows.",
+  "number_rows": 4504,
+  "columns": [
+    {
+      "position": 1,
+      "name": "status",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Current lifecycle state of the recall: Terminated (3671), Ongoing (715), or Completed (118). Populated at/after classification, so predictive use risks target leakage."
+    },
+    {
+      "position": 2,
+      "name": "city",
+      "datatype": "string",
+      "kind": "category",
+      "description": "City of the recalling firm's address. High cardinality (854 distinct values)."
+    },
+    {
+      "position": 3,
+      "name": "state",
+      "datatype": "string",
+      "kind": "category",
+      "description": "State or province of the recalling firm, typically a two-letter US code. 51 distinct values."
+    },
+    {
+      "position": 4,
+      "name": "country",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Country of the recalling firm. Overwhelmingly United States (4306 of 4504); 23 distinct values."
+    },
+    {
+      "position": 5,
+      "name": "classification",
+      "datatype": "string",
+      "kind": "category",
+      "description": "TARGET. FDA recall severity class reflecting the health hazard: Class I (624, ~13.85%, most serious), Class II (2764, ~61.37%), Class III (1116, ~24.78%, least serious). Ordinal 3-class label."
+    },
+    {
+      "position": 6,
+      "name": "application_number",
+      "datatype": "string",
+      "kind": "id",
+      "description": "FDA application number for the drug (e.g. ANDA077908, NDA020124). From the openFDA product enrichment; missing for 2825 rows."
+    },
+    {
+      "position": 7,
+      "name": "brand_name",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Marketed brand name of the drug product. From openFDA enrichment; missing for 2798 rows. 835 distinct values."
+    },
+    {
+      "position": 8,
+      "name": "generic_name",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Non-proprietary (generic) name of the drug. From openFDA enrichment; missing for 2798 rows. 720 distinct values."
+    },
+    {
+      "position": 9,
+      "name": "manufacturer_name",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Labeler/manufacturer name from the drug label. From openFDA enrichment; missing for 2798 rows. 380 distinct values."
+    },
+    {
+      "position": 10,
+      "name": "product_ndc",
+      "datatype": "string",
+      "kind": "id",
+      "description": "National Drug Code(s) identifying the product; comma-separated when multiple. From openFDA enrichment; missing for 2798 rows."
+    },
+    {
+      "position": 11,
+      "name": "product_type",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Drug marketing category: HUMAN PRESCRIPTION DRUG (1561) or HUMAN OTC DRUG (145). Missing for 2798 rows."
+    },
+    {
+      "position": 12,
+      "name": "route",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Route(s) of administration (e.g. INTRAVENOUS, ORAL); comma-separated when multiple. 52 distinct values; missing for 2833 rows."
+    },
+    {
+      "position": 13,
+      "name": "substance_name",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Active substance/ingredient name(s); comma-separated when multiple. 642 distinct values; missing for 2842 rows."
+    },
+    {
+      "position": 14,
+      "name": "rxcui",
+      "datatype": "string",
+      "kind": "id",
+      "description": "RxNorm Concept Unique Identifier(s); comma-separated when multiple. From openFDA enrichment; missing for 2868 rows."
+    },
+    {
+      "position": 15,
+      "name": "spl_id",
+      "datatype": "string",
+      "kind": "id",
+      "description": "Structured Product Labeling (SPL) document identifier (UUID). Missing for 2798 rows."
+    },
+    {
+      "position": 16,
+      "name": "spl_set_id",
+      "datatype": "string",
+      "kind": "id",
+      "description": "SPL set identifier (UUID) grouping all versions of a label. Missing for 2798 rows."
+    },
+    {
+      "position": 17,
+      "name": "package_ndc",
+      "datatype": "string",
+      "kind": "id",
+      "description": "Package-level National Drug Code(s); comma-separated when multiple. Missing for 2798 rows."
+    },
+    {
+      "position": 18,
+      "name": "nui",
+      "datatype": "string",
+      "kind": "id",
+      "description": "NDF-RT concept identifier(s) for pharmacologic classes; comma-separated when multiple. Missing for 3871 rows."
+    },
+    {
+      "position": 19,
+      "name": "pharm_class_pe",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Pharmacologic class — Physiologic Effect (PE). 40 distinct values; missing for 4304 rows."
+    },
+    {
+      "position": 20,
+      "name": "pharm_class_epc",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Pharmacologic class — Established Pharmacologic Class (EPC), e.g. 'Benzodiazepine EPC'. 169 distinct values; missing for 3900 rows."
+    },
+    {
+      "position": 21,
+      "name": "unii",
+      "datatype": "string",
+      "kind": "id",
+      "description": "FDA Unique Ingredient Identifier (UNII) for the active substance. Missing for 2841 rows."
+    },
+    {
+      "position": 22,
+      "name": "upc",
+      "datatype": "string",
+      "kind": "id",
+      "description": "Universal Product Code(s) for the package; comma-separated when multiple. Missing for 3735 rows."
+    },
+    {
+      "position": 23,
+      "name": "pharm_class_cs",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Pharmacologic class — Chemical Structure (CS). 75 distinct values; missing for 4205 rows."
+    },
+    {
+      "position": 24,
+      "name": "pharm_class_moa",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Pharmacologic class — Mechanism of Action (MoA). 91 distinct values; missing for 4192 rows."
+    },
+    {
+      "position": 25,
+      "name": "original_packager_product_ndc",
+      "datatype": "string",
+      "kind": "id",
+      "description": "Original packager's product NDC(s) for repackaged products; comma-separated when multiple. Missing for 4388 rows."
+    },
+    {
+      "position": 26,
+      "name": "event_id",
+      "datatype": "string",
+      "kind": "id",
+      "description": "FDA recall event identifier that groups recalls belonging to the same enforcement event. 4417 distinct values over 4504 rows, so not unique per row."
+    },
+    {
+      "position": 27,
+      "name": "recalling_firm",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Name of the firm issuing the recall. 1588 distinct values."
+    },
+    {
+      "position": 28,
+      "name": "address_1",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Primary street address of the recalling firm."
+    },
+    {
+      "position": 29,
+      "name": "address_2",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Secondary address line (suite/building); frequently an empty string."
+    },
+    {
+      "position": 30,
+      "name": "postal_code",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Postal/ZIP code of the recalling firm. Stored as a string to preserve leading zeros."
+    },
+    {
+      "position": 31,
+      "name": "voluntary_mandated",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Whether the recall was firm-initiated or FDA-mandated. Overwhelmingly 'Voluntary: Firm initiated' (4478); a handful of N/A, blank, or 'FDA Mandated'."
+    },
+    {
+      "position": 32,
+      "name": "initial_firm_notification",
+      "datatype": "string",
+      "kind": "category",
+      "description": "How the firm first notified consignees (e.g. Letter, Press Release, E-Mail, Telephone, or a combination). 10 distinct values."
+    },
+    {
+      "position": 33,
+      "name": "distribution_pattern",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Free-text description of where the product was distributed (e.g. 'Nationwide and Puerto Rico'). 1273 distinct values."
+    },
+    {
+      "position": 34,
+      "name": "recall_number",
+      "datatype": "string",
+      "kind": "id",
+      "description": "Unique FDA recall number (e.g. D-1381-2012). Unique per row — the natural row key."
+    },
+    {
+      "position": 35,
+      "name": "product_description",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Free-text description of the recalled product including strength, packaging, NDC, and labeler. 4462 distinct values."
+    },
+    {
+      "position": 36,
+      "name": "product_quantity",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Free-text quantity of product in distribution (e.g. '11,764 bottles'; 'a) 36,125 vials; b) 31,280 vials'). Mixed units, not a clean numeric field."
+    },
+    {
+      "position": 37,
+      "name": "reason_for_recall",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Free-text reason the product was recalled (e.g. contamination, particulate matter, mislabeling, super/subpotency). 3568 distinct values; typically the strongest signal for severity."
+    },
+    {
+      "position": 38,
+      "name": "recall_initiation_date",
+      "datatype": "date",
+      "kind": "date",
+      "description": "Date the firm began the recall, formatted YYYYMMDD. Range 2006-02-24 to 2025-11-24. The only date available before the classification is assigned."
+    },
+    {
+      "position": 39,
+      "name": "center_classification_date",
+      "datatype": "date",
+      "kind": "date",
+      "description": "Date the FDA center assigned the recall classification, formatted YYYYMMDD. Range 2012-06-11 to 2025-12-03. Set at classification time — strong target-leakage risk."
+    },
+    {
+      "position": 40,
+      "name": "report_date",
+      "datatype": "date",
+      "kind": "date",
+      "description": "Date the recall was published in the FDA weekly enforcement report, formatted YYYYMMDD. Range 2012-06-20 to 2025-12-10. Occurs after classification — leakage risk."
+    },
+    {
+      "position": 41,
+      "name": "code_info",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Free-text lot numbers, expiration dates, and codes identifying the affected product units. 4334 distinct values."
+    },
+    {
+      "position": 42,
+      "name": "termination_date",
+      "datatype": "date",
+      "kind": "date",
+      "description": "Date the recall was terminated, formatted YYYYMMDD; null for 832 rows (ongoing or not yet terminated). Occurs after classification — leakage risk."
+    }
+  ]
+}

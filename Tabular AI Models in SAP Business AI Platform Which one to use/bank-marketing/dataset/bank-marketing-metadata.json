@@ -1,0 +1,163 @@
+{
+  "version": "2",
+  "date": "2026-11-04",
+  "file": "bank-marketing-indexed.csv",
+  "introduction": "This dataset contains 41,188 records from the direct marketing campaigns (phone calls) of a Portuguese banking institution, ordered by date from May 2008 to November 2010 (close to the data analysed in Moro et al., 2014). Each row represents one client contact and captures the client's profile, details of the last contact in the current campaign, the history of prior campaigns, and five social/economic context indicators. The classification goal is to predict whether the client subscribed to a term deposit (target y), which is imbalanced at ~11.27% positive cases (4,640 'yes' vs. 36,548 'no'). The file is semicolon-separated with quoted text fields and has no blank/null cells, though several categorical columns use 'unknown' as an explicit level.",
+  "number_rows": 41188,
+  "columns": [
+    {
+      "position": 1,
+      "name": "customer_id",
+      "datatype": "integer",
+      "kind": "id",
+      "description": "Unique integer identifier for each client contact; sequential from 1 to 41,188, used as a row key only (not a feature)."
+    },
+    {
+      "position": 2,
+      "name": "age",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Client's age in years; ranges from 17 to 98."
+    },
+    {
+      "position": 3,
+      "name": "job",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Type of job; 12 values: 'admin.', 'blue-collar', 'entrepreneur', 'housemaid', 'management', 'retired', 'self-employed', 'services', 'student', 'technician', 'unemployed', 'unknown' (330 rows, 0.80%)."
+    },
+    {
+      "position": 4,
+      "name": "marital",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Marital status; 4 values: 'married', 'single', 'divorced' (includes widowed), 'unknown' (80 rows, 0.19%)."
+    },
+    {
+      "position": 5,
+      "name": "education",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Education level; 8 values: 'basic.4y', 'basic.6y', 'basic.9y', 'high.school', 'illiterate', 'professional.course', 'university.degree', 'unknown' (1,731 rows, 4.20%)."
+    },
+    {
+      "position": 6,
+      "name": "default",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Whether the client has credit in default; 3 values: 'no' (32,588), 'unknown' (8,597, 20.87%), 'yes' (only 3 rows)."
+    },
+    {
+      "position": 7,
+      "name": "housing",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Whether the client has a housing loan; 3 values: 'yes', 'no', 'unknown' (990 rows, 2.40%)."
+    },
+    {
+      "position": 8,
+      "name": "loan",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Whether the client has a personal loan; 3 values: 'yes', 'no', 'unknown' (990 rows, 2.40%)."
+    },
+    {
+      "position": 9,
+      "name": "contact",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Contact communication type of the last contact; 2 values: 'cellular', 'telephone'."
+    },
+    {
+      "position": 10,
+      "name": "month",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Month of the year of the last contact; 10 values observed ('mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'); 'jan' and 'feb' do not occur."
+    },
+    {
+      "position": 11,
+      "name": "day_of_week",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Day of the week of the last contact; 5 values: 'mon', 'tue', 'wed', 'thu', 'fri'."
+    },
+    {
+      "position": 12,
+      "name": "duration",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Last contact duration in seconds; ranges from 0 to 4,918. IMPORTANT: this attribute strongly leaks the target (duration=0 implies y='no', and the value is only known after the call ends). It should be used for benchmarking only and discarded for a realistic predictive model."
+    },
+    {
+      "position": 13,
+      "name": "campaign",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Number of contacts performed during this campaign for this client, including the last contact; ranges from 1 to 56."
+    },
+    {
+      "position": 14,
+      "name": "pdays",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Number of days since the client was last contacted in a previous campaign; ranges from 0 to 999, where 999 is a sentinel meaning the client was not previously contacted (39,673 rows, 96.32%)."
+    },
+    {
+      "position": 15,
+      "name": "previous",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Number of contacts performed before this campaign for this client; ranges from 0 to 7 (35,563 rows, 86.3%, have 0)."
+    },
+    {
+      "position": 16,
+      "name": "poutcome",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Outcome of the previous marketing campaign; 3 values: 'nonexistent' (35,563, no prior campaign), 'failure' (4,252), 'success' (1,373)."
+    },
+    {
+      "position": 17,
+      "name": "emp.var.rate",
+      "datatype": "float",
+      "kind": "number",
+      "description": "Employment variation rate, a quarterly social/economic context indicator; ranges from -3.4 to 1.4."
+    },
+    {
+      "position": 18,
+      "name": "cons.price.idx",
+      "datatype": "float",
+      "kind": "number",
+      "description": "Consumer price index, a monthly social/economic context indicator; ranges from 92.201 to 94.767."
+    },
+    {
+      "position": 19,
+      "name": "cons.conf.idx",
+      "datatype": "float",
+      "kind": "number",
+      "description": "Consumer confidence index, a monthly social/economic context indicator; ranges from -50.8 to -26.9."
+    },
+    {
+      "position": 20,
+      "name": "euribor3m",
+      "datatype": "float",
+      "kind": "number",
+      "description": "Euribor 3-month interbank interest rate, a daily social/economic context indicator; ranges from 0.634 to 5.045."
+    },
+    {
+      "position": 21,
+      "name": "nr.employed",
+      "datatype": "float",
+      "kind": "number",
+      "description": "Number of employees, a quarterly social/economic context indicator (thousands); ranges from 4,963.6 to 5,228.1."
+    },
+    {
+      "position": 22,
+      "name": "y",
+      "datatype": "string",
+      "kind": "boolean",
+      "description": "Target variable: whether the client subscribed to a term deposit ('yes' / 'no'); ~11.27% positive cases (4,640 'yes' vs. 36,548 'no')."
+    }
+  ]
+}

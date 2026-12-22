@@ -1,0 +1,156 @@
+{
+  "version": "2",
+  "date": "2026-11-04",
+  "file": "autos-indexed-half.csv",
+  "introduction": "This dataset contains 371,824 used-car listings scraped from a German online marketplace (eBay Kleinanzeigen) over roughly one month in early 2016. It is the full, raw source data: unlike version 1 (the cleaned USEDCARS.csv with 263,178 de-duplicated rows and 9 curated columns), this version keeps every original listing and every original column, prefixed with a new sequential 'id' column. Values are largely uncleaned and include German-language categoricals (e.g. 'benzin', 'manuell', 'kleinwagen'), empty strings for missing categoricals, and sentinel/garbage numeric values (impossible registration years such as 1000 or 9999, horsepower up to 20,000, and prices up to 2,147,483,647 EUR). These are expected to be filtered at modelling time, not in the file.",
+  "number_rows": 186000,
+  "columns": [
+    {
+      "position": 1,
+      "name": "id",
+      "datatype": "integer",
+      "kind": "id",
+      "description": "Sequential row identifier added in version 2; dense integers 1..371824, one per listing, in original file order."
+    },
+    {
+      "position": 2,
+      "name": "dateCrawled",
+      "datatype": "string",
+      "kind": "metadata",
+      "description": "Timestamp the listing was crawled ('YYYY-MM-DD HH:MM:SS'); all values fall in 2016-03-05 to 2016-04-07. Crawl bookkeeping with no predictive value."
+    },
+    {
+      "position": 3,
+      "name": "name",
+      "datatype": "string",
+      "kind": "text",
+      "description": "Free-text advertisement title with spaces replaced by underscores (e.g. 'A5_Sportback_2.7_Tdi'); 233,704 distinct values, no missing. Encodes trim, engine displacement and often the model/brand, so it can be parsed to recover missing MODEL/FUELTYPE and add engine/trim features, but is not directly tabular."
+    },
+    {
+      "position": 4,
+      "name": "seller",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Seller type: 'privat' (371,821) vs 'gewerblich' (3). Effectively constant."
+    },
+    {
+      "position": 5,
+      "name": "offerType",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Listing type: 'Angebot' / offer (371,812) vs 'Gesuch' / wanted (12). Effectively constant."
+    },
+    {
+      "position": 6,
+      "name": "price",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Asking price in EUR; raw range 0-2,147,483,647 (int32 max sentinel) with 10,785 zero-price rows. Recommended modelling filter is 1-150,000 EUR."
+    },
+    {
+      "position": 7,
+      "name": "abtest",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Marketplace A/B-test bucket: 'test' (192,733) vs 'control' (179,091). Internal flag unrelated to the vehicle; mean price is near-identical across buckets."
+    },
+    {
+      "position": 8,
+      "name": "vehicleType",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Body style in German (e.g. 'limousine', 'kleinwagen', 'kombi', 'suv', 'cabrio', 'coupe', 'bus', 'andere'); 8 non-empty values with 37,899 missing (empty string)."
+    },
+    {
+      "position": 9,
+      "name": "yearOfRegistration",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Four-digit year of first registration; plausible range 1900-2016 though raw data contains sentinel values as low as 1000 and as high as 9999."
+    },
+    {
+      "position": 10,
+      "name": "gearbox",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Transmission in German: 'manuell' (manual) or 'automatik' (automatic); 2 non-empty values with 20,223 missing (empty string)."
+    },
+    {
+      "position": 11,
+      "name": "powerPS",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Engine power in metric horsepower (PS); raw range 0-20,000, with extreme and zero values likely erroneous."
+    },
+    {
+      "position": 12,
+      "name": "model",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Model name within the brand (e.g. 'golf', 'passat'); 251 distinct non-empty values with 20,498 missing (empty string)."
+    },
+    {
+      "position": 13,
+      "name": "kilometer",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Odometer reading in kilometres, pre-bucketed by the marketplace into 13 discrete bands from 5,000 to 150,000 km."
+    },
+    {
+      "position": 14,
+      "name": "monthOfRegistration",
+      "datatype": "integer",
+      "kind": "number",
+      "description": "Month of first registration, 1-12; value 0 denotes missing/unknown (37,706 rows). Combined with yearOfRegistration it refines vehicle age to the month."
+    },
+    {
+      "position": 15,
+      "name": "fuelType",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Fuel type in German (e.g. 'benzin', 'diesel', 'lpg', 'hybrid', 'elektro', 'cng', 'andere'); 7 non-empty values with 33,415 missing (empty string)."
+    },
+    {
+      "position": 16,
+      "name": "brand",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Vehicle manufacturer in lowercase (e.g. 'volkswagen', 'bmw', 'mercedes_benz'); 40 distinct values, no missing, dominated by German brands."
+    },
+    {
+      "position": 17,
+      "name": "notRepairedDamage",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Whether the car has unrepaired damage, in German: 'nein' (no, 263,390) or 'ja' (yes, 36,310); 72,124 missing (empty string). Strongly associated with price (mean ~6,980 EUR for 'nein' vs ~2,224 EUR for 'ja' within the 1-150,000 EUR range)."
+    },
+    {
+      "position": 18,
+      "name": "dateCreated",
+      "datatype": "string",
+      "kind": "metadata",
+      "description": "Date the advertisement was created ('YYYY-MM-DD HH:MM:SS'); ranges 2014-03-10 to 2016-04-07 but clusters in the crawl window. Crawl/listing bookkeeping with negligible predictive value."
+    },
+    {
+      "position": 19,
+      "name": "nrOfPictures",
+      "datatype": "integer",
+      "kind": "constant",
+      "description": "Number of pictures in the listing; 0 for every single row (broken field in the source). Carries no information."
+    },
+    {
+      "position": 20,
+      "name": "postalCode",
+      "datatype": "string",
+      "kind": "category",
+      "description": "Seller's 5-digit German postal code (PLZ), stored with leading zeros (range '01067'-'99998'). Its leading digit (region) shows a modest price gradient and can serve as a coarse regional feature."
+    },
+    {
+      "position": 21,
+      "name": "lastSeen",
+      "datatype": "string",
+      "kind": "metadata",
+      "description": "Timestamp the crawler last saw the listing online ('YYYY-MM-DD HH:MM:SS'), within the 2016-03/04 crawl window. Crawl bookkeeping with no predictive value (and a leakage risk)."
+    }
+  ]
+}
